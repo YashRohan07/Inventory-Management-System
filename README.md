@@ -68,7 +68,7 @@ The system is API-first and returns **JSON responses**, making it suitable for i
 
 **Run PHP built-in server**
 
-```bash
+```
 php -S localhost:8000 -t public router.php
 ```
 
@@ -157,9 +157,4 @@ php -S localhost:8000 -t public router.php
 
 **Showcases:** OOP in PHP, SOLID principles, dependency injection, clean architecture, middleware, role-based access, API-first design, and real-world inventory management logic.
 
-```
-
-
-
-Do you want me to create that too?
 ```
