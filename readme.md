@@ -1,5 +1,5 @@
 
-# Inventory Management System (Pure PHP • OOP • SOLID • RBAC • API) 
+# Inventory System (Pure PHP • OOP • SOLID • RBAC • API) 
 
 A full-featured **Inventory Management System** built in **pure PHP** with **MySQL**, designed to showcase clean architecture, **SOLID principles**, **dependency injection**, **middleware**, and **role-based access control (RBAC)**. This project demonstrates advanced OOP design, professional-level structuring, and best practices similar to Laravel, all implemented from scratch and Built with PHP 8.2
 
