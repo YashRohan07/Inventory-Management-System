@@ -1,3 +1,4 @@
+
 # Inventory Management System (Pure PHP • OOP • SOLID • RBAC • API) 
 
 A full-featured **Inventory Management System** built in **pure PHP** with **MySQL**, designed to showcase clean architecture, **SOLID principles**, **dependency injection**, **middleware**, and **role-based access control (RBAC)**. This project demonstrates advanced OOP design, professional-level structuring, and best practices similar to Laravel, all implemented from scratch and Built with PHP 8.2
@@ -70,6 +71,93 @@ The system is API-first and returns **JSON responses**, making it suitable for i
 
 **Run PHP built-in server**
 
-```bash
+```
 php -S localhost:8000 -t public router.php
+````
 
+---
+
+## API Endpoints
+
+### Auth
+
+| Method | Endpoint  | Roles          | Description           |
+| ------ | --------- | -------------- | --------------------- |
+| POST   | /register | Admin, Manager | Register a new user   |
+| POST   | /login    | All            | Login and get token   |
+| GET    | /me       | Authenticated  | Get current user info |
+| POST   | /logout   | Authenticated  | Logout user           |
+
+### Users
+
+| Method | Endpoint    | Roles                 | Description    |
+| ------ | ----------- | --------------------- | -------------- |
+| POST   | /users      | Admin, Manager        | Create user    |
+| GET    | /users      | Admin, Manager        | Get all users  |
+| GET    | /users/{id} | Admin, Manager, Staff | Get user by ID |
+| PUT    | /users/{id} | Admin, Manager, Staff | Update user    |
+| DELETE | /users/{id} | Admin, Manager        | Delete user    |
+
+### Products
+
+| Method | Endpoint       | Roles          | Description       |
+| ------ | -------------- | -------------- | ----------------- |
+| POST   | /products      | Admin, Manager | Create product    |
+| GET    | /products      | All roles      | Get all products  |
+| GET    | /products/{id} | All roles      | Get product by ID |
+| PUT    | /products/{id} | Admin, Manager | Update product    |
+| DELETE | /products/{id} | Admin only     | Delete product    |
+
+### Suppliers
+
+| Method | Endpoint        | Roles                 | Description        |
+| ------ | --------------- | --------------------- | ------------------ |
+| POST   | /suppliers      | Admin, Manager        | Create supplier    |
+| GET    | /suppliers      | Admin, Manager, Staff | Get all suppliers  |
+| GET    | /suppliers/{id} | Admin, Manager, Staff | Get supplier by ID |
+| PUT    | /suppliers/{id} | Admin, Manager        | Update supplier    |
+| DELETE | /suppliers/{id} | Admin only            | Delete supplier    |
+
+### Inventory Movements
+
+| Method | Endpoint       | Roles          | Description          |
+| ------ | -------------- | -------------- | -------------------- |
+| POST   | /movements/in  | Admin, Manager | Add stock            |
+| POST   | /movements/out | Admin, Manager | Remove stock         |
+| GET    | /movements     | All roles      | List stock movements |
+
+---
+
+## Core Concepts & SOLID Principles
+
+* **SRP (Single Responsibility Principle):** Each class handles only one task.
+* **OCP (Open/Closed Principle):** Services & Repositories can be extended without modification.
+* **LSP (Liskov Substitution Principle):** Repositories and services maintain consistent behavior via interfaces.
+* **ISP (Interface Segregation Principle):** Interfaces are small and focused.
+* **DIP (Dependency Inversion Principle):** Services depend on interfaces, not concrete implementations.
+* **Encapsulation:** Models hide data, exposing getters/setters.
+* **Transactions & Rollbacks:** Ensures inventory stock consistency.
+
+---
+
+## Technical Highlights
+
+* Pure PHP with **OOP design** (no frameworks required).
+* **PDO** for safe database interactions and transactions.
+* Role-based API protection via **middleware**.
+* **Token-based authentication** for API security.
+
+---
+
+## Future Improvements
+
+* Add **front-end UI** (React / Vue / Blade templates).
+* Implement **reporting dashboard** (low stock alerts, activity logs).
+* Integrate **unit & integration tests**.
+* Add **notifications** for inventory changes.
+
+---
+
+**Showcases:** OOP in PHP, SOLID principles, dependency injection, clean architecture, middleware, role-based access, API-first design, and real-world inventory management logic.
+
+```
